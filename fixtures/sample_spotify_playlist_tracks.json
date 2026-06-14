@@ -1,0 +1,34 @@
+[
+  {
+    "display_name": "Disclosure - Latch",
+    "artist": "Disclosure",
+    "title": "Latch",
+    "spotify_track_id": "spotify_exact_match",
+    "spotify_url": "https://open.spotify.com/track/spotify_exact_match",
+    "normalized_display_name": "disclosure latch"
+  },
+  {
+    "display_name": "Artist - Song Name Extended Mix",
+    "artist": "Artist",
+    "title": "Song Name Extended Mix",
+    "spotify_track_id": "spotify_maybe_match",
+    "spotify_url": "https://open.spotify.com/track/spotify_maybe_match",
+    "normalized_display_name": "artist song name extended mix"
+  },
+  {
+    "display_name": "New Artist - New Song",
+    "artist": "New Artist",
+    "title": "New Song",
+    "spotify_track_id": "spotify_missing",
+    "spotify_url": "https://open.spotify.com/track/spotify_missing",
+    "normalized_display_name": "new artist new song"
+  },
+  {
+    "display_name": "Untitled Groove",
+    "artist": "",
+    "title": "Untitled Groove",
+    "spotify_track_id": "spotify_missing_artist",
+    "spotify_url": "https://open.spotify.com/track/spotify_missing_artist",
+    "normalized_display_name": "untitled groove"
+  }
+]

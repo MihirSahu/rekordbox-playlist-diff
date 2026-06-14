@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DJ_PLAYLISTS Version="1.0.0">
+  <PRODUCT Name="rekordbox" Version="7.0.0" Company="AlphaTheta"/>
+  <COLLECTION Entries="5">
+    <TRACK TrackID="1" Name="Latch" Artist="Disclosure" Location="file://localhost/Music/Disclosure%20-%20Latch.mp3"/>
+    <TRACK TrackID="2" Name="Latch" Artist="Disclosure" Location="file://localhost/Music/Disclosure%20-%20Latch%20copy.mp3"/>
+    <TRACK TrackID="3" Name="Untitled Groove" Artist="" Location="file://localhost/Music/Untitled%20Groove.mp3"/>
+    <TRACK TrackID="4" Name="Song Name Radio Edit" Artist="Artist" Location="file://localhost/Music/Artist%20-%20Song%20Name%20Radio%20Edit.mp3"/>
+    <TRACK TrackID="5" Name="It Goes Like Nanana" Artist="Peggy Gou" Location="file://localhost/Music/Peggy%20Gou%20-%20It%20Goes%20Like%20Nanana.mp3"/>
+  </COLLECTION>
+</DJ_PLAYLISTS>
