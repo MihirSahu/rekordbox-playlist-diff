@@ -27,7 +27,7 @@ DEFAULT_TOKEN_CACHE = Path(".spotify_token.json")
 DEFAULT_REDIRECT_URI = "http://127.0.0.1:8888/callback"
 SPOTIFY_AUTHORIZE_URL = "https://accounts.spotify.com/authorize"
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
-SPOTIFY_PLAYLIST_URL = "https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
+SPOTIFY_PLAYLIST_URL = "https://api.spotify.com/v1/playlists/{playlist_id}/items"
 USER_AUTH_SCOPE = "playlist-read-private"
 
 
@@ -238,7 +238,7 @@ def get_user_access_token(client_id: str, client_secret: str, redirect_uri: str,
 
 
 def fetch_playlist_tracks(playlist_id: str, token: str) -> list[dict[str, str]]:
-    fields = "items(track(id,name,artists(name),external_urls(spotify))),next"
+    fields = "items(item(id,name,artists(name),external_urls(spotify),type)),next"
     query = urllib.parse.urlencode({"limit": 100, "fields": fields})
     url = f"{SPOTIFY_PLAYLIST_URL.format(playlist_id=playlist_id)}?{query}"
     headers = {"Authorization": f"Bearer {token}"}
@@ -247,8 +247,8 @@ def fetch_playlist_tracks(playlist_id: str, token: str) -> list[dict[str, str]]:
     while url:
         data = spotify_request(url, headers=headers)
         for item in data.get("items", []):
-            track = item.get("track")
-            if not track:
+            track = item.get("item")
+            if not track or track.get("type") != "track":
                 continue
 
             artists = track.get("artists") or []

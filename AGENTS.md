@@ -52,7 +52,7 @@ When asked to run set prep or compare a Spotify playlist against Rekordbox, do t
 7. Compare Spotify tracks against the Rekordbox Collection.
    - Use `Artist - Track Name` as the display identity.
    - Use exact normalized display-name matches for `already owned`.
-   - Treat different remixes, edits, mixes, and versions as distinct tracks.
+   - If a track or a remix/edit/mix/version of that track already exists in Rekordbox, classify it as `already owned`, even when the Spotify playlist has a remix/version by another artist.
    - Put close but uncertain matches in `maybe owned`.
    - Put tracks with no reasonable match in `missing`.
 8. Classify every Spotify track into exactly one category:

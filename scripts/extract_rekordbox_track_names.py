@@ -10,6 +10,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 
 DEFAULT_INPUT = Path("input/rekordbox.xml")
@@ -33,6 +34,18 @@ def normalize_display_name(value: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", ascii_value.lower())).strip()
 
 
+def is_local_file_track(location: str | None) -> bool:
+    if not location:
+        return False
+
+    parsed = urlparse(location)
+    if parsed.scheme != "file":
+        return False
+
+    path = unquote(parsed.path)
+    return path.startswith("/") and not path.startswith("/v4/catalog/")
+
+
 def parse_rekordbox_tracks(xml_path: Path) -> list[dict[str, str]]:
     tree = ET.parse(xml_path)
     root = tree.getroot()
@@ -40,6 +53,9 @@ def parse_rekordbox_tracks(xml_path: Path) -> list[dict[str, str]]:
     seen: set[str] = set()
 
     for track in root.findall(".//TRACK"):
+        if not is_local_file_track(track.attrib.get("Location")):
+            continue
+
         artist = clean_text(track.attrib.get("Artist"))
         title = clean_text(track.attrib.get("Name"))
         name = display_name(artist, title)
